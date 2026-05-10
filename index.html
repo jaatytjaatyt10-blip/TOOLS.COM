@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TOOLS.COM</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      background:#0f172a;
+      color:white;
+      font-family:Arial, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .tool-card{
+      transition:0.3s;
+    }
+
+    .tool-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 20px #06b6d4;
+    }
+
+    .search-box{
+      color:black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-5 glass sticky top-0 z-50">
+
+    <h1 class="text-3xl font-bold text-cyan-400">
+      TOOLS.COM
+    </h1>
+
+    <div class="space-x-5 hidden md:block">
+      <a href="#" class="hover:text-cyan-400">Home</a>
+      <a href="#tools-section" class="hover:text-cyan-400">Tools</a>
+      <a href="#" class="hover:text-cyan-400">Blog</a>
+      <a href="#" class="hover:text-cyan-400">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center py-20 px-5">
+
+    <h1 class="text-5xl md:text-7xl font-bold mb-5">
+      All-in-One Utility Website
+    </h1>
+
+    <p class="text-gray-300 text-lg mb-8">
+      Fast • Free • Easy to Use Tools
+    </p>
+
+    <!-- Search -->
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search Tools..."
+      class="search-box w-full md:w-1/2 p-4 rounded-xl outline-none"
+      onkeyup="searchTools()"
+    />
+
+    <br><br>
+
+    <!-- Working Explore Button -->
+    <button
+      onclick="scrollToTools()"
+      class="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-xl text-lg font-bold"
+    >
+      Explore Tools
+    </button>
+
+  </section>
+
+  <!-- Tools Section -->
+  <section id="tools-section" class="px-5 pb-20">
+
+    <h2 class="text-4xl font-bold text-center mb-12">
+      Popular Tools
+    </h2>
+
+    <!-- Tools Grid -->
+    <div
+      id="toolsGrid"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
+    >
+
+      <!-- Tool Card -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">QR Code Generator</h3>
+        <p class="text-gray-300 mb-5">
+          Generate QR codes instantly.
+        </p>
+
+        <button
+          onclick="openTool('qr.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- PDF Merge -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">PDF Merge</h3>
+        <p class="text-gray-300 mb-5">
+          Merge PDFs in seconds.
+        </p>
+
+        <button
+          onclick="openTool('pdf.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- JPG to PNG -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">JPG to PNG</h3>
+        <p class="text-gray-300 mb-5">
+          Convert JPG images to PNG.
+        </p>
+
+        <button
+          onclick="openTool('jpgpng.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- Password Generator -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">Password Generator</h3>
+        <p class="text-gray-300 mb-5">
+          Create strong passwords.
+        </p>
+
+        <button
+          onclick="openTool('password.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- Unit Converter -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">Unit Converter</h3>
+        <p class="text-gray-300 mb-5">
+          Convert units instantly.
+        </p>
+
+        <button
+          onclick="openTool('unit.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+      
+      <!-- EMI Calculator -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">EMI Calculator</h3>
+        <p class="text-gray-300 mb-5">
+          Calculate loan EMI easily.
+        </p>
+
+        <button
+          onclick="openTool('emi.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+      
+      <!-- BMI Calculator -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">BMI Calculator</h3>
+        <p class="text-gray-300 mb-5">
+          Check your BMI quickly.
+        </p>
+
+        <button
+          onclick="openTool('bmi.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- Instagram Font Generator -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">
+          Instagram Font Generator
+        </h3>
+
+        <p class="text-gray-300 mb-5">
+          Stylish Instagram fonts.
+        </p>
+
+        <button
+          onclick="openTool('font.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+
+      <!-- Percentage Calculator -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">
+          Percentage Calculator
+        </h3>
+
+        <p class="text-gray-300 mb-5">
+          Calculate percentages easily.
+        </p>
+        
+        <button
+          onclick="openTool('percentage.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Open Tool
+        </button>
+      </div>
+  
+     <!-- Currency Converter -->
+      <div class="glass tool-card p-6 rounded-2xl">
+        <h3 class="text-2xl font-bold mb-3">
+          Currency Converter
+        </h3>
+
+        <p class="text-gray-300 mb-5">
+          Convert world currencies.
+        </p>
+
+        <button
+          onclick="openTool('currency.html')"
+          class="bg-cyan-500 px-5 py-2 rounded-lg w-full"
+        >
+          Coming Soon
+        </button>
+      </div>
+  
+  <!-- Stats -->
+    </div>
+  </section>
+  <section class="py-20 text-center glass mx-5 rounded-3xl">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <div>
+        <h1 class="text-5xl font-bold text-cyan-400">1M+</h1>
+        <p class="text-gray-300">Users</p>
+      </div>
+
+      <div>
+        <h1 class="text-5xl font-bold text-cyan-400">50+</h1>
+        <p class="text-gray-300">Tools</p>
+      </div>
+
+      <div>
+        <h1 class="text-5xl font-bold text-cyan-400">99.9%</h1>
+        <p class="text-gray-300">Uptime</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-10 mt-20 border-t border-gray-700">
+
+    <h2 class="text-2xl font-bold text-cyan-400 mb-3">
+      TOOLS.COM
+    </h2>
+
+    <p class="text-gray-400">
+      © 2026 All Rights Reserved
+    </p>
+
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+
+    // Explore Button Scroll
+    function scrollToTools() {
+      document.getElementById("tools-section").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    // Open Tool Page
+    function openTool(page) {
+      window.location.href = page;
+    }
+
+    // Search Function
+    function searchTools() {
+
+      let input = document.getElementById("searchInput").value.toLowerCase();
+
+      let cards = document.querySelectorAll(".tool-card");
+
+      cards.forEach(card => {
+
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(input)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

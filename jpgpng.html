@@ -1,0 +1,186 @@
+<!-- JPG TO PNG CONVERTER -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JPG to PNG Converter</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background:#1e293b;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      margin-top:10px;
+      background:white;
+      color:black;
+    }
+
+    img{
+      width:100%;
+      margin-top:20px;
+      border-radius:10px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:15px;
+      transition:0.3s;
+    }
+
+    .convert-btn{
+      background:#38bdf8;
+      color:white;
+    }
+
+    .convert-btn:hover{
+      background:#0ea5e9;
+    }
+
+    .download-btn{
+      background:#f59e0b;
+      color:white;
+    }
+
+    .download-btn:hover{
+      background:#d97706;
+    }
+
+    .home-btn{
+      background:#22c55e;
+      color:white;
+    }
+
+    .home-btn:hover{
+      background:#16a34a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>JPG to PNG Converter</h1>
+
+  <input type="file" id="imageInput" accept=".jpg,.jpeg">
+
+  <img id="preview" style="display:none;">
+
+  <button class="convert-btn" onclick="convertImage()">
+    Convert to PNG
+  </button>
+
+  <button class="download-btn" id="downloadBtn" style="display:none;">
+    Download PNG
+  </button>
+
+  <!-- Back Home Button -->
+  <button class="home-btn" onclick="goHome()">
+     Back Home
+  </button>
+
+</div>
+
+<script>
+
+let pngUrl = "";
+
+function convertImage() {
+
+  const fileInput = document.getElementById("imageInput");
+  const preview = document.getElementById("preview");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  const file = fileInput.files[0];
+
+  if(!file){
+    alert("Please select a JPG image");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    const img = new Image();
+
+    img.onload = function(){
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      ctx.drawImage(img, 0, 0);
+
+      pngUrl = canvas.toDataURL("image/png");
+
+      preview.src = pngUrl;
+      preview.style.display = "block";
+
+      downloadBtn.style.display = "block";
+
+      downloadBtn.onclick = function(){
+
+        const a = document.createElement("a");
+
+        a.href = pngUrl;
+        a.download = "converted-image.png";
+
+        a.click();
+      };
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

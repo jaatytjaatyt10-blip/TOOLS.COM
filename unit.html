@@ -1,0 +1,177 @@
+<!-- UNIT CONVERTER -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background:#1e293b;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      margin-top:12px;
+      font-size:16px;
+      outline:none;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:15px;
+      transition:0.3s;
+    }
+
+    .convert-btn{
+      background:#38bdf8;
+      color:white;
+    }
+
+    .convert-btn:hover{
+      background:#0ea5e9;
+    }
+
+    .home-btn{
+      background:#22c55e;
+      color:white;
+    }
+
+    .home-btn:hover{
+      background:#16a34a;
+    }
+
+    #result{
+      margin-top:20px;
+      font-size:20px;
+      font-weight:bold;
+      color:#facc15;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Unit Converter</h1>
+
+  <input type="number" id="inputValue" placeholder="Enter value">
+
+  <select id="conversionType">
+    <option value="kmToM">Kilometer → Meter</option>
+    <option value="mToKm">Meter → Kilometer</option>
+    <option value="kgToG">Kilogram → Gram</option>
+    <option value="gToKg">Gram → Kilogram</option>
+    <option value="cmToM">Centimeter → Meter</option>
+    <option value="mToCm">Meter → Centimeter</option>
+  </select>
+
+  <button class="convert-btn" onclick="convertUnit()">
+    Convert
+  </button>
+
+  <div id="result">Result: 0</div>
+
+  <!-- Back Home Button -->
+  <button class="home-btn" onclick="goHome()">
+     Back Home
+  </button>
+
+</div>
+
+<script>
+
+function convertUnit(){
+
+  const value =
+    parseFloat(document.getElementById("inputValue").value);
+
+  const type =
+    document.getElementById("conversionType").value;
+
+  const result =
+    document.getElementById("result");
+
+  if(isNaN(value)){
+    alert("Please enter a valid number");
+    return;
+  }
+
+  let output = 0;
+
+  switch(type){
+
+    case "kmToM":
+      output = value * 1000 + " Meter";
+      break;
+
+    case "mToKm":
+      output = value / 1000 + " Kilometer";
+      break;
+
+    case "kgToG":
+      output = value * 1000 + " Gram";
+      break;
+
+    case "gToKg":
+      output = value / 1000 + " Kilogram";
+      break;
+
+    case "cmToM":
+      output = value / 100 + " Meter";
+      break;
+
+    case "mToCm":
+      output = value * 100 + " Centimeter";
+      break;
+  }
+
+  result.innerHTML = "Result: " + output;
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
